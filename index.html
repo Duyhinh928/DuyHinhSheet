@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Music Projects">
+  <meta name="theme-color" content="#121212">
+  <title>Music Projects — Menu Tổng</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: radial-gradient(circle at top, #1d2636 0%, #121212 60%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .container {
+      width: 100%;
+      max-width: 820px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: clamp(1.6em, 4vw, 2.2em);
+      color: #ffd54f;
+      letter-spacing: 0.3px;
+    }
+    p.subtitle {
+      margin: 0 0 28px 0;
+      color: #b0bec5;
+      font-size: 0.96em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    a.card {
+      text-decoration: none;
+      color: #fff;
+      background: #1c222d;
+      border: 1px solid #303c4f;
+      border-radius: 16px;
+      padding: 26px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    a.card:hover, a.card:active {
+      transform: translateY(-4px);
+      background: #232c3b;
+      border-color: #ffd54f;
+    }
+    .icon { font-size: 2.6em; line-height: 1; }
+    .title { font-size: 1.2em; font-weight: 700; color: #fff; }
+    .desc { font-size: 0.86em; color: #9fb0c3; line-height: 1.45; }
+    .tag {
+      margin-top: 6px;
+      font-size: 0.72em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #263238;
+      color: #ffd54f;
+      font-weight: 600;
+      font-family: monospace;
+    }
+    .footer {
+      margin-top: 28px;
+      font-size: 0.8em;
+      color: #78909c;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎼 Music Projects Hub</h1>
+    <p class="subtitle">Chọn từng kho nhạc độc lập — dữ liệu nhẹ, đồng bộ riêng giữa Windows &amp; iPad</p>
+    <div class="grid">
+      <a class="card" href="dem_hat.html">
+        <div class="icon">🎤</div>
+        <div class="title">Đệm Hát</div>
+        <div class="desc">Hợp âm, lời bài hát, transpose nhanh, danh sách Favorit cho người hát.</div>
+        <div class="tag">Room: Duy_Hinh_DemHat</div>
+      </a>
+      <a class="card" href="guitar_classic.html">
+        <div class="icon">🎸</div>
+        <div class="title">Guitar Classic</div>
+        <div class="desc">Sheet PDF, tab, bài tập ngón (Etude), tác phẩm biểu diễn &amp; sách học.</div>
+        <div class="tag">Room: Duy_Hinh_Guitar</div>
+      </a>
+      <a class="card" href="organ_piano.html">
+        <div class="icon">🎹</div>
+        <div class="title">Organ &amp; Piano</div>
+        <div class="desc">Sheet 2 tay, Style/Reg/Bank cho Genos2, luyện ngón Hanon &amp; Scale.</div>
+        <div class="tag">Room: Duy_Hinh_OrganPiano</div>
+      </a>
+    </div>
+    <div class="footer">
+      Trên iPad Safari: mở từng trang → <b>Chia sẻ → Thêm vào MH chính</b> để ghim thành 3 app riêng.
+    </div>
+  </div>
+</body>
+</html>

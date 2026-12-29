@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Đệm Hát">
@@ -5672,7 +5672,7 @@ Setlist gốc trên máy bạn vẫn giữ nguyên.`);
       if (remBar) remBar.style.display = 'flex';
       if (srcFilter) srcFilter.style.display = 'none';
       if (step2Label) {
-        step2Label.innerHTML = `2. Tích chọn các bài cần <b>lấy ra khỏi "${escapeGroupHtml((targetSl && targetSl.name) || 'Favorit')}"</b> (<span id="fav-picker-match-count">0</span> bài):`;
+        step2Label.innerHTML = `2. Tích chọn các bài cần <b>lấy ra khỏi "${escapeGroupHtml((targetSl && targetSl.name) || 'Favorit')}"</b> (<span id="fav-picker-match-count-2" data-fav-match-count="1">0</span> bài):`;
       }
     } else {
       if (addBtn) addBtn.classList.add('active-btn');
@@ -5681,7 +5681,7 @@ Setlist gốc trên máy bạn vẫn giữ nguyên.`);
       if (remBar) remBar.style.display = 'none';
       if (srcFilter) srcFilter.style.display = '';
       if (step2Label) {
-        step2Label.innerHTML = `2. Tìm & tích chọn các bài người hát muốn hát (<span id="fav-picker-match-count">0</span> bài):`;
+        step2Label.innerHTML = `2. Tìm & tích chọn các bài người hát muốn hát (<span id="fav-picker-match-count-3" data-fav-match-count="1">0</span> bài):`;
       }
     }
   }
@@ -6020,5 +6020,22 @@ Setlist gốc trên máy bạn vẫn giữ nguyên.`);
     }
   }
 </script>
+
+<script>
+(function() {
+  if (window.__demHatCleanupInstalled) return;
+  window.__demHatCleanupInstalled = true;
+  var resizeTimer = null;
+  window.addEventListener('resize', function() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function() {
+      if (typeof window.fitWholeChordSheetToScreen === 'function') {
+        try { window.fitWholeChordSheetToScreen(); } catch (e) {}
+      }
+    }, 150);
+  }, { passive: true });
+})();
+</script>
+
 </body>
 </html>

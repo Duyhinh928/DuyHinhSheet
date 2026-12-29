@@ -507,7 +507,47 @@
   </div>
 
   <!-- Đồng bộ Cloud Supabase (Mặc định thu gọn để nhường chỗ cho danh sách PDF) -->
+  <div class="web-search-box" id="supabase-sync-box" style="border-color: #2e7d32; margin-bottom:6px; padding:6px 8px;">
+    <div class="collapse-header" onclick="toggleSectionCollapse('sb-body', 'sb-collapse-btn')">
+      <span style="font-size: 0.78em; color: #a5d6a7; font-weight: 600;">☁️ Supabase Cloud</span>
+      <div style="display:flex; align-items:center; gap:5px;">
+        <span id="cloud-status-badge" style="font-size: 0.72em; color: #ffb74d;">Chưa cấu hình</span>
+        <button type="button" class="collapse-toggle-btn" id="sb-collapse-btn">Mở</button>
+      </div>
+    </div>
+    <div class="collapse-body collapsed" id="sb-body" style="margin-top:6px;">
+      <input type="text" id="sb-room-id" placeholder="Mã phòng chung (vd: genos2_band)..." style="margin-bottom:5px;">
+      <input type="text" id="sb-url" placeholder="Supabase Project URL (https://...supabase.co)" style="margin-bottom:5px;">
+      <input type="text" id="sb-key" placeholder="Supabase Anon / Publishable Key..." style="margin-bottom:5px;">
+      <div class="row-btns" style="margin-bottom:5px;">
+        <button type="button" class="web-btn" onclick="forcePushLocalToSupabase()">⬆ Đẩy máy này lên Cloud</button>
+        <button type="button" class="secondary" onclick="pullFromSupabase(true, true)">⬇ Tải từ Cloud về</button>
+      </div>
+      <div class="row-btns">
+        <button type="button" class="secondary" onclick="connectAndSyncSupabase(true)">🔄 Lưu cấu hình & Đồng bộ</button>
+        <button type="button" class="secondary" onclick="syncAllMissingFilesToCloud()">☁️ Đẩy file PDF/JPG thiếu</button>
+      </div>
+      <div id="cloud-last-sync-info" style="font-size:0.72em; color:#9e9e9e; margin-top:5px; line-height:1.35;"></div>
+    </div>
+  </div>
 
+  <!-- Tìm hợp âm web (Mặc định thu gọn) -->
+  <div class="web-search-box" style="margin-bottom:6px; padding:6px 8px;">
+    <div class="collapse-header" onclick="toggleSectionCollapse('web-chord-body', 'web-chord-btn')">
+      <span style="font-size: 0.78em; color: #ccc; font-weight: 600;">🌐 Tra cứu Hợp Âm Web</span>
+      <button type="button" class="collapse-toggle-btn" id="web-chord-btn">Mở</button>
+    </div>
+    <div class="collapse-body collapsed" id="web-chord-body" style="margin-top:6px;">
+      <input type="text" id="web-search-query" placeholder="Nhập tên bài hát (vd: Diễm xưa)..." onkeydown="if(event.key==='Enter') openWebInViewer('hav')">
+      <div class="row-btns">
+        <button type="button" class="web-btn" onclick="openWebInViewer('hav')">🔍 Hợp Âm Việt</button>
+        <button type="button" class="web-btn" onclick="openWebInViewer('hac')">🔍 Hợp Âm Chuẩn</button>
+      </div>
+      <div id="web-viewer-note" style="font-size: 0.72em; color: #90a4ae; margin-top: 5px; line-height: 1.35;">
+        Tự động mở tìm kiếm Google site: trên tab trình duyệt ngoài (tránh lỗi chặn iframe) & tự copy tên bài hát.
+      </div>
+    </div>
+  </div>
 
   <!-- Quản lý Nhóm Setlist & Setlist -->
   <div class="setlist-group-row">
